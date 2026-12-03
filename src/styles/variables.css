@@ -1,0 +1,27 @@
+:root {
+  --bg: #0a1220;
+  --bg-deep: #060b14;
+  --surface: #101b2e;
+  --surface-2: #16263b;
+  --line: #22314a;
+  --line-strong: #3a4d66;
+
+  --ink: #e6edf5;
+  --text: #bcc9d8;
+  --muted: #93a4ba;
+
+  --accent: #3ddbb0;
+  --accent-ink: #04130f;
+  --accent-soft: #0f2e2b;
+  --accent-text: #7fd6b8;
+  --amber: #f2c078;
+  --blue: #8fb8ff;
+
+  --font-display: 'Bricolage Grotesque', sans-serif;
+  --font-body: 'Instrument Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --gutter: clamp(16px, 4vw, 48px);
+  --maxw: 1160px;
+  --radius: 10px;
+}

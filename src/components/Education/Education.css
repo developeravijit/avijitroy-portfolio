@@ -1,0 +1,35 @@
+.edu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px 64px;
+}
+.edu__head {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+.edu__grid {
+  flex: 2 1 480px;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 20px;
+}
+.edu__item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 16px;
+  border-top: 2px solid var(--line-strong);
+}
+.edu__period {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+.edu__title {
+  font-weight: 600;
+}
+.edu__place {
+  font-size: 16px;
+  color: var(--muted);
+}
