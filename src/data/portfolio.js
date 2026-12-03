@@ -1,15 +1,22 @@
-// All portfolio content lives here. Edit this file, not the components.
-// Anything in [brackets] is a placeholder for you to replace with real details.
-
 export const profile = {
   name: 'Avijit Roy',
   handle: 'avijit-roy',
-  role: 'Backend Developer',
-  location: 'City, India',
-  yearsExperience: '[X]',
+  role: 'Backend Developer (Node.JS)',
+  location: 'Kolkata, India',
+  yearsExperience: '1',
   openToWork: true,
+  contact: "8910806300",
+  email: "roysidharth1996@gmail.com",
   lead:
     'I design and ship REST services in Node.js and Express, backed by MongoDB and MySQL. I care about clean schemas, indexed queries, predictable error handling and endpoints another team can pick up without a call.',
+}
+
+export const skills = {
+  frontend: ["HTML, CSS, Bootstrap, TailwindCSS"],
+  backend: ["Node.js, Express.js"],
+  database: ["MongoDB, Mongoose, MySQL"],
+  authentication: ["jwt, bcrypt"],
+  tools: ["Git & Github, Postman, Swagger, MongoDB Compass, VS Code"],
 }
 
 export const navLinks = [

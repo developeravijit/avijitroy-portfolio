@@ -34,10 +34,9 @@ export default function Navbar() {
       <div className="container nav__inner">
         <a className="nav__brand" href="#top">
           <span className="nav__dot" aria-hidden="true" />
-          <span>
-            {profile.handle}
-            <span className="nav__muted">/backend</span>
-          </span>
+          <div className="logo">
+            <img src="images/logo.png" alt="" />
+          </div>
         </a>
         <nav aria-label="Primary" className="nav__links">
           {navLinks.map((link) => (

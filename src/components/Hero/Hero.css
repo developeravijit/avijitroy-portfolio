@@ -34,6 +34,7 @@
   line-height: 1.04;
   letter-spacing: -0.02em;
 }
+
 /* Each word sits in a clipped mask so GSAP can slide it up into view. */
 .hero__mask {
   display: inline-block;
@@ -41,6 +42,7 @@
   vertical-align: top;
   padding-bottom: 0.08em;
 }
+
 .hero__word {
   display: inline-block;
 }
@@ -62,6 +64,7 @@
 .code-card {
   position: relative;
   flex: 1 1 400px;
+  flex-wrap: wrap;
   min-width: 0;
   background: var(--bg-deep);
   border: 1px solid var(--line);
@@ -70,6 +73,7 @@
   box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.8);
   font-family: var(--font-mono);
 }
+
 .code-card__bar {
   display: flex;
   flex-wrap: wrap;
@@ -81,34 +85,43 @@
   font-size: 13px;
   color: #d7e2ee;
 }
+
 .code-card__method {
   color: var(--amber);
   font-weight: 500;
 }
+
 .code-card__status {
   color: var(--accent-text);
 }
+
 .code-card__body {
-  padding: 20px;
+  padding: 15px;
   overflow-x: auto;
   font-family: var(--font-mono);
   font-size: 14px;
   line-height: 1.75;
   color: #d7e2ee;
 }
+
 .code-card__line {
   display: block;
   white-space: pre;
 }
+
 .tok-key {
   color: var(--blue);
 }
+
 .tok-str {
   color: var(--accent-text);
 }
+
 .tok-val {
   color: var(--amber);
+  text-wrap: wrap;
 }
+
 .code-card__caret {
   display: inline-block;
   width: 8px;

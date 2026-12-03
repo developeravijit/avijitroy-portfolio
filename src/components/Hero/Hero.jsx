@@ -1,9 +1,9 @@
 import { useRef } from 'react'
 import { gsap, useGSAP } from '../../lib/gsap'
-import { profile } from '../../data/portfolio'
+import { profile, skills } from '../../data/portfolio'
 import './Hero.css'
 
-const Key = ({ children }) => <span className="tok-key">"{children}"</span>
+const Key = ({ children }) => <span className="tok-Key">"{children}"</span>
 const Str = ({ children }) => <span className="tok-str">"{children}"</span>
 const Val = ({ children }) => <span className="tok-val">{children}</span>
 
@@ -22,6 +22,21 @@ const lines = [
     indent: 1,
     content: (
       <>
+        <Key>Contact Me</Key>: [
+      </>
+    ),
+  },
+  {
+    indent: 2, content: (<><Key>Phone</Key>: <Val>{profile.contact}</Val></>),
+  },
+  {
+    indent: 2, content: (<><Key>Email</Key>: <Val>{profile.email}</Val></>),
+  },
+  { indent: 1, content: (<>]</>), },
+  {
+    indent: 1,
+    content: (
+      <>
         <Key>role</Key>: <Str>{profile.role}</Str>,
       </>
     ),
@@ -30,15 +45,48 @@ const lines = [
     indent: 1,
     content: (
       <>
-        <Key>runtime</Key>: [<Str>Node.js</Str>, <Str>Express</Str>],
+        <Key>skills</Key>:
       </>
     ),
   },
   {
-    indent: 1,
+    indent: 2,
     content: (
       <>
-        <Key>databases</Key>: [<Str>MongoDB</Str>, <Str>MySQL</Str>, <Str>Redis</Str>],
+        <Key>Frontend</Key>: <Val>{skills.frontend}</Val>,
+      </>
+    ),
+  },
+  {
+    indent: 2,
+    content: (
+      <>
+        <Key>Backend</Key>: <Val>{skills.backend}</Val>,
+      </>
+    ),
+  },
+  {
+    indent: 2,
+    content: (
+      <>
+        <Key>Database</Key>: <Val>{skills.database}</Val>,
+      </>
+    ),
+  },
+  {
+    indent: 2,
+    content: (
+      <>
+        <Key>Authentication & Security</Key>: <Val>{skills.authentication}</Val>,
+      </>
+    ),
+  },
+  {
+    indent: 2,
+    content: (
+      <>
+
+        <Key>Tools</Key>: <Val>{skills.tools}</Val>,
       </>
     ),
   },
@@ -51,8 +99,8 @@ const lines = [
     ),
   },
   { indent: 2, content: <Str>REST API design</Str> },
-  { indent: 2, content: <Str>auth and RBAC</Str> },
-  { indent: 2, content: <Str>query performance</Str> },
+  { indent: 2, content: <Str>Auth and RBAC</Str> },
+  { indent: 2, content: <Str>Query performance</Str> },
   { indent: 1, content: '],' },
   {
     indent: 1,
@@ -78,6 +126,7 @@ const lines = [
       </>
     ),
   },
+
   { indent: 0, content: '}' },
 ]
 
@@ -128,7 +177,7 @@ export default function Hero() {
         <p className="hero__eyebrow eyebrow">{profile.role} · Node.js</p>
         <h1 className="hero__title">
           {titleWords.map((word, i) => (
-            <span key={i} className="hero__mask">
+            <span Key={i} className="hero__mask">
               <span className="hero__word">{word}</span>{' '}
             </span>
           ))}
@@ -153,7 +202,7 @@ export default function Hero() {
         </div>
         <pre className="code-card__body" aria-label="API response describing Avijit Roy">
           {lines.map((line, i) => (
-            <span key={i} className="code-card__line" style={{ paddingLeft: `${line.indent * 2}ch` }}>
+            <span Key={i} className="code-card__line" style={{ paddingLeft: `${line.indent * 2}ch` }}>
               {line.content}
               {i === lines.length - 1 && <span className="code-card__caret" aria-hidden="true" />}
             </span>
