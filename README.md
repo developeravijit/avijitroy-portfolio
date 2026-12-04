@@ -1,11 +1,11 @@
 # Avijit Roy | Full-Stack Developer Portfolio
 
-\<p align="center">
-&#x20; \<h3 align="center">Backend Developer | Node.js | Express.js | MongoDB | React.js\</h3>
-&#x20; \<p align="center">
+<p align="center">
+&#x20; <h3 align="center">Backend Developer | Node.js | Express.js | MongoDB | React.js</h3>
+&#x20; <p align="center">
 &#x20;   A personal portfolio with an interactive frontend and a planned backend-powered admin dashboard for dynamic content management.
-&#x20; \</p>
-\</p>
+&#x20; </p>
+</p>
 
 ---
 
@@ -91,7 +91,7 @@ A dedicated Dashboard button on the public portfolio will redirect to the admin 
 | bcrypt     | Secure password hashing                      |
 | REST API   | Communication between frontend and backend   |
 
-*Note: The backend stack represents the planned implementation. Backend functionality will be added as development progresses.*
+_Note: The backend stack represents the planned implementation. Backend functionality will be added as development progresses._
 
 ## System Architecture
 
@@ -237,7 +237,7 @@ backend/
 └── package.json
 ```
 
-*The backend directory represents the proposed structure and will be updated as implementation progresses.*
+_The backend directory represents the proposed structure and will be updated as implementation progresses._
 
 ## Getting Started
 
@@ -330,11 +330,11 @@ I am open to Backend Developer opportunities, technical collaborations, and lear
 Backend Developer | Node.js
 
 - GitHub: [https://github.com/developeravijit](https://github.com/developeravijit)
-- Email: [roysidharth1996@gmail.com](mailto\:roysidharth1996@gmail.com)
+- Email: [roysidharth1996@gmail.com](mailto:roysidharth1996@gmail.com)
 - Call: [8910806300] (tel\:8910806300)
 
 ---
 
-\<p align="center">
-&#x20; \<strong>Built with React, JavaScript, and a passion for backend development.\</strong>
-\</p>
+<p align="center">
+&#x20; <strong>Built with React, JavaScript, and a passion for backend development.</strong>
+</p>
