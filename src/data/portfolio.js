@@ -20,7 +20,7 @@ export const skills = {
 
 export const navLinks = [
   { label: "Stack", href: "#stack" },
-  { label: "Experience", href: "#experience" },
+  // { label: "Experience", href: "#experience" },
   { label: "Projects", href: "#projects" },
   { label: "Contact", href: "#contact" },
 ];
@@ -62,8 +62,7 @@ export const skillGroups = [
     endpoint: "GET /infra",
     title: "Deploy and operate",
     items: [
-      "Docker, Nginx, Linux",
-      "AWS EC2, S3",
+      "Docker",
       "GitHub Actions CI/CD",
       "Structured logging, health checks",
     ],
@@ -73,8 +72,9 @@ export const skillGroups = [
     title: "Quality",
     items: [
       "Jest, Supertest",
-      "Joi / Zod request validation",
+      "Joi / express validation",
       "Postman collections",
+      "Swagger preview",
       "Code review, Git workflow",
     ],
   },
@@ -103,50 +103,131 @@ export const experience = [
   },
 ];
 
-export const projects = [
+export const backendWork = [
   {
-    route: "POST /orders",
+    route: "Ecommerce",
     status: "201",
-    title: "Order management API",
+    title: "Poeme Perfumery Full Stack",
     summary:
-      "Inventory-safe checkout service. Stock updates run inside MySQL transactions and order endpoints accept idempotency keys, so a retried request never creates a second order.",
+      "The application combines a customer storefront, seller management workspace, administrator dashboard, REST APIs, Razorpay payments, Cloudinary media management, CSV-based product import, real-time communication infrastructure, and an AI-powered POÈME support chatbot.",
     result:
-      "Result: list queries [X]% faster after composite indexes and Redis caching.",
-    tags: ["Node.js", "Express", "MySQL", "Redis"],
-    links: [
-      { label: "Source", href: "https://github.com/your-handle/order-api" },
-      { label: "API docs", href: "https://your-domain.com/order-api-docs" },
-    ],
-  },
-  {
-    route: "WS /notifications",
-    status: "101",
-    title: "Real-time notification service",
-    summary:
-      "Pushes events to web clients over Socket.IO and falls back to email through a BullMQ queue with retries and a dead-letter list for failed jobs.",
-    result:
-      "Result: handles [X] concurrent connections on a single [instance size] node.",
-    tags: ["Node.js", "Socket.IO", "MongoDB", "BullMQ"],
+      "POÈME Perfumery is a full-stack, multi-vendor perfume e-commerce platform with a clear separation between customers, sellers and administrators.",
+    tags: ["Node.js", "Express", "MongoDB", "Socket.IO", "Razorpay", "Swagger"],
     links: [
       {
-        label: "Source",
-        href: "https://github.com/your-handle/notification-service",
+        label: "Github",
+        href: "https://github.com/developeravijit/poeme-perfumery",
       },
-      { label: "API docs", href: "https://your-domain.com/notifications-docs" },
+      {
+        label: "Live",
+        href: "https://poeme-perfumery.onrender.com/poeme-perfumery/home",
+      },
+      {
+        label: "Swagger",
+        href: "https://poeme-perfumery.onrender.com/poeme-perfumery/swagger",
+      },
     ],
   },
   {
-    route: "POST /auth/refresh",
-    status: "200",
-    title: "Multi-tenant SaaS backend",
+    route: "Ticket Booking",
+    status: "101",
+    title: "Movie Ticket Booking API",
     summary:
-      "Tenant-scoped data in MongoDB, refresh token rotation, role-based permissions and aggregation pipelines that power per-tenant usage reports.",
+      "Movie Ticket Booking API is a backend application designed to manage the complete movie ticket booking workflow through RESTful APIs.",
     result:
-      "Result: [X]% test coverage, zero cross-tenant reads in [N] security test cases.",
-    tags: ["Node.js", "Express", "MongoDB", "Docker"],
+      "It is particularly useful for demonstrating experience with Node.js backend development, Express.js, MongoDB, authentication, API architecture, database relationships, and real-world booking logic.",
+    tags: ["Node.js", "Express", "MongoDB", "Swagger"],
     links: [
-      { label: "Source", href: "https://github.com/your-handle/saas-backend" },
-      { label: "API docs", href: "https://your-domain.com/saas-docs" },
+      {
+        label: "Github",
+        href: "https://github.com/developeravijit/movieTicketAPI",
+      },
+      { label: "Swagger", href: "https://movieticketapi.onrender.com/" },
+    ],
+  },
+  {
+    route: "Job Portal System",
+    status: "200",
+    title: "Job Portal Management System",
+    summary:
+      "The application provides separate dashboards for Candidates, Employers, and Administrators, allowing each user to perform role-specific operations securely.",
+    result:
+      "This project demonstrates practical backend development concepts including authentication, authorization, REST API design, database relationships, file uploads, email services, security best practices, and dashboard development.",
+    tags: ["Node.js", "Express", "MongoDB", "swagger", "EJS", "Cloudinary"],
+    links: [
+      {
+        label: "Github",
+        href: "https://github.com/developeravijit/job_portal",
+      },
+      { label: "Live", href: "https://job-portal-a942.onrender.com/" },
+      {
+        label: "Swagger",
+        href: "https://job-portal-a942.onrender.com/swagger",
+      },
+    ],
+  },
+];
+export const frontendWork = [
+  {
+    route: "Ecommerce",
+    status: "201",
+    title: "Poeme Perfumery Full Stack",
+    summary:
+      "The application combines a customer storefront, seller management workspace, administrator dashboard, REST APIs, Razorpay payments, Cloudinary media management, CSV-based product import, real-time communication infrastructure, and an AI-powered POÈME support chatbot.",
+    result:
+      "POÈME Perfumery is a full-stack, multi-vendor perfume e-commerce platform with a clear separation between customers, sellers and administrators.",
+    tags: ["Node.js", "Express", "MongoDB", "Socket.IO", "Razorpay", "Swagger"],
+    links: [
+      {
+        label: "Github",
+        href: "https://github.com/developeravijit/poeme-perfumery",
+      },
+      {
+        label: "Live",
+        href: "https://poeme-perfumery.onrender.com/poeme-perfumery/home",
+      },
+      {
+        label: "Swagger",
+        href: "https://poeme-perfumery.onrender.com/poeme-perfumery/swagger",
+      },
+    ],
+  },
+  {
+    route: "Ticket Booking",
+    status: "101",
+    title: "Movie Ticket Booking API",
+    summary:
+      "Movie Ticket Booking API is a backend application designed to manage the complete movie ticket booking workflow through RESTful APIs.",
+    result:
+      "It is particularly useful for demonstrating experience with Node.js backend development, Express.js, MongoDB, authentication, API architecture, database relationships, and real-world booking logic.",
+    tags: ["Node.js", "Express", "MongoDB", "Swagger"],
+    links: [
+      {
+        label: "Github",
+        href: "https://github.com/developeravijit/movieTicketAPI",
+      },
+      { label: "Swagger", href: "https://movieticketapi.onrender.com/" },
+    ],
+  },
+  {
+    route: "Job Portal System",
+    status: "200",
+    title: "Job Portal Management System",
+    summary:
+      "The application provides separate dashboards for Candidates, Employers, and Administrators, allowing each user to perform role-specific operations securely.",
+    result:
+      "This project demonstrates practical backend development concepts including authentication, authorization, REST API design, database relationships, file uploads, email services, security best practices, and dashboard development.",
+    tags: ["Node.js", "Express", "MongoDB", "swagger", "EJS", "Cloudinary"],
+    links: [
+      {
+        label: "Github",
+        href: "https://github.com/developeravijit/job_portal",
+      },
+      { label: "Live", href: "https://job-portal-a942.onrender.com/" },
+      {
+        label: "Swagger",
+        href: "https://job-portal-a942.onrender.com/swagger",
+      },
     ],
   },
 ];

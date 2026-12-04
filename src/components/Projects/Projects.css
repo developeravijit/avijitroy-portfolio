@@ -2,12 +2,15 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
   gap: 24px;
-  margin-top: 40px;
+  margin-block: 40px;
+  
 }
+
 .project {
   display: flex;
   flex-direction: column;
 }
+
 .project__bar {
   display: flex;
   justify-content: space-between;
@@ -18,9 +21,11 @@
   font-size: 13px;
   color: var(--muted);
 }
+
 .project__status {
   color: var(--accent-text);
 }
+
 .project__body {
   flex-grow: 1;
   display: flex;
@@ -28,28 +33,37 @@
   gap: 16px;
   padding: 24px;
 }
+
 .project__title {
   font-family: var(--font-display);
   font-size: 24px;
   font-weight: 700;
   line-height: 1.2;
 }
+
 .project__summary {
   font-size: 16px;
   color: var(--text);
 }
+
 .project__result {
   font-size: 15px;
   color: var(--muted);
 }
+
 .project__tags {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
   gap: 8px;
   margin-top: auto;
 }
+
 .project__links {
   display: flex;
+  align-items: center;
+  justify-content: center;
   gap: 20px;
   padding: 16px 24px;
   border-top: 1px solid var(--line);

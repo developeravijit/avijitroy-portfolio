@@ -7,7 +7,6 @@ const Key = ({ children }) => <span className="tok-Key">"{children}"</span>;
 const Str = ({ children }) => <span className="tok-str">"{children}"</span>;
 const Val = ({ children }) => <span className="tok-val">{children}</span>;
 
-// The JSON response shown in the code card, built from profile data.
 const lines = [
   { indent: 0, content: "{" },
   {

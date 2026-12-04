@@ -16,7 +16,7 @@ export default function App() {
         <Hero />
         <RequestPath />
         <Stack />
-        <Experience />
+        {/* <Experience /> */}
         <Projects />
         <Education />
         <Contact />
