@@ -1,4 +1,4 @@
-# Avijit Roy | Full-Stack Developer Portfolio
+# Avijit Roy | Backend Developer Portfolio
 
 <p align="center">
 &#x20; <h3 align="center">Backend Developer | Node.js | Express.js | MongoDB | React.js</h3>
@@ -101,7 +101,7 @@ The application will follow a client-server architecture.
                  PUBLIC VISITORS
                        |
                        v
-              REACT PORTFOLIO
+                   PORTFOLIO
                        |
           +------------+------------+
           |            |            |
@@ -204,7 +204,7 @@ avijitroy-portfolio/
 └── README.md
 ```
 
-### Planned Backend Structure
+### Backend Structure
 
 ```text
 backend/
@@ -241,69 +241,6 @@ _The backend directory represents the proposed structure and will be updated as 
 
 ## Getting Started
 
-### Prerequisites
-
-Make sure you have installed:
-
-- Node.js
-- npm
-- Git
-- MongoDB (when running the backend)
-
-### Frontend Installation
-
-**1. Clone the repository**
-
-```bash
-git clone https://github.com/developeravijit/avijitroy-portfolio.git
-```
-
-**2. Navigate to the project directory**
-
-```bash
-cd avijitroy-portfolio
-```
-
-**3. Install dependencies**
-
-```bash
-npm install
-```
-
-**4. Start the development server**
-
-```bash
-npm run dev
-```
-
-Open the local URL displayed in your terminal.
-
-### Production Build
-
-```bash
-npm run build
-```
-
-To preview the production build:
-
-```bash
-npm run preview
-```
-
-## Extra Feature Development
-
-The following features are planned for upcoming development:
-
-- [ ] Backend integration using Node.js and Express.js.
-- [ ] MongoDB database integration.
-- [ ] Secure admin login and authentication.
-- [ ] Protected admin dashboard.
-- [ ] Add, edit, and delete projects.
-- [ ] Add, edit, and delete professional experience.
-- [ ] Dynamic project and experience management through REST APIs.
-- [ ] Connect public portfolio sections with database records.
-- [ ] Production deployment of frontend and backend.
-
 ## Learning Objectives
 
 This project is an opportunity to demonstrate and improve my understanding of:
@@ -331,7 +268,7 @@ Backend Developer | Node.js
 
 - GitHub: [https://github.com/developeravijit](https://github.com/developeravijit)
 - Email: [roysidharth1996@gmail.com](mailto:roysidharth1996@gmail.com)
-- Call: [8910806300] (tel\:8910806300)
+- Call: [8910806300](tel:+918910806300)
 
 ---
 
