@@ -169,22 +169,22 @@ export const backendWork = [
 ];
 export const frontendWork = [
   {
-    route: "Ecommerce",
+    route: "Indigalm",
     status: "201",
-    title: "Poeme Perfumery Full Stack",
+    title: "IndiGlam – Modern Jewellery E-Commerce Website",
     summary:
-      "The application combines a customer storefront, seller management workspace, administrator dashboard, REST APIs, Razorpay payments, Cloudinary media management, CSV-based product import, real-time communication infrastructure, and an AI-powered POÈME support chatbot.",
+      "IndiGlam is a premium UI concept for a jewellery e-commerce website built with a clean dark theme. The project focuses on smooth animations, luxury branding, refined typography, and a responsive layout that works across all screen sizes.",
     result:
-      "POÈME Perfumery is a full-stack, multi-vendor perfume e-commerce platform with a clear separation between customers, sellers and administrators.",
-    tags: ["Node.js", "Express", "MongoDB", "Socket.IO", "Razorpay", "Swagger"],
+      "Responsive layout across all devices Smooth hover animations Wishlist (heart toggle) Add to cart interaction with popup Swiper sliders for collections Animated loading screen Gradient typography Multiple section layouts (Festive, Party, Aesthetic, Personalized) Clean folder structure",
+    tags: ["HTML", "CSS", "JavaScript", "Bootstrap"],
     links: [
       {
         label: "Github",
-        href: "https://github.com/developeravijit/poeme-perfumery",
+        href: "https://github.com/developeravijit/indiglam",
       },
       {
         label: "Live",
-        href: "https://poeme-perfumery.onrender.com/poeme-perfumery/home",
+        href: "https://indiglam.vercel.app/",
       },
       {
         label: "Swagger",

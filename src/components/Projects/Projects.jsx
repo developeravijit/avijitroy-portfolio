@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import useReveal from "../../hooks/useReveal";
 import "./Projects.css";
-import { backendWork } from "../../data/portfolio";
+import { backendWork, frontendWork } from "../../data/portfolio";
 
 
 export default function Projects() {
@@ -56,7 +56,7 @@ export default function Projects() {
       </div>
 
       <div className="projects__grid">
-        {backendWork.map((project) => (
+        {frontendWork.map((project) => (
           <article key={project.title} className="card project reveal">
             <div className="project__bar">
               <span>{project.route}</span>
