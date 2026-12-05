@@ -4,9 +4,6 @@
 
 <br/>
 
-**A Framer-style developer portfolio, built with React, Tailwind CSS and GSAP.**
-<br/>
-<sub>Dark, fast, and designed around the one thing I build: backend APIs.</sub>
 
 <br/><br/>
 
