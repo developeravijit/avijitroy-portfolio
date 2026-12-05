@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { gsap, ScrollTrigger, useGSAP } from "../../lib/gsap";
 import { backendWork, frontendWork } from "../../data/portfolio";
 import SectionHead, { Em } from "../ui/SectionHead";
@@ -45,6 +45,7 @@ function Cover({ project, method, theme, tall }) {
           </span>
         </div>
         <p
+          data-cover-text
           className={`font-display font-extrabold uppercase leading-[0.9] tracking-tighter text-white/90 transition-transform duration-700 ease-out group-hover/card:translate-x-2 ${
             tall ? "text-5xl sm:text-7xl" : "text-4xl sm:text-5xl"
           }`}
@@ -62,6 +63,7 @@ function ProjectCard({ project, method, index, featured }) {
   return (
     <Card
       as="article"
+      data-cursor="Explore"
       className={`proj-card flex flex-col ${featured ? "md:col-span-2 md:grid md:grid-cols-[1.05fr_1fr]" : ""}`}
     >
       <Cover project={project} method={method} theme={theme} tall={featured} />
@@ -110,21 +112,56 @@ function ProjectCard({ project, method, index, featured }) {
 
 export default function Projects() {
   const root = useRef(null);
+  const tabsRef = useRef(null);
+  const indicator = useRef(null);
   const [tab, setTab] = useState("backend");
   const active = tabs.find((t) => t.id === tab);
 
-  // Reveal cards on scroll, and again whenever the tab changes.
+  // Slide the pill indicator under the active tab.
+  useLayoutEffect(() => {
+    const btn = tabsRef.current?.querySelector(`[data-tab="${tab}"]`);
+    if (!btn || !indicator.current) return;
+    gsap.to(indicator.current, {
+      x: btn.offsetLeft,
+      width: btn.offsetWidth,
+      duration: 0.55,
+      ease: "power4.out",
+    });
+  }, [tab]);
+
+  // Cards: clip-path wipe + rise on scroll (re-run on tab change), cover text parallax scrubbed to scroll.
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         const cards = gsap.utils.toArray(".proj-card", root.current);
-        gsap.set(cards, { opacity: 0, y: 40 });
+        gsap.set(cards, { opacity: 0, y: 80, clipPath: "inset(12% 6% 12% 6% round 28px)" });
         ScrollTrigger.batch(cards, {
           start: "top 92%",
           once: true,
           onEnter: (batch) =>
-            gsap.to(batch, { opacity: 1, y: 0, duration: 0.8, stagger: 0.12, ease: "power3.out", overwrite: true }),
+            gsap.to(batch, {
+              opacity: 1,
+              y: 0,
+              clipPath: "inset(0% 0% 0% 0% round 28px)",
+              duration: 1.2,
+              stagger: 0.14,
+              ease: "power4.out",
+              overwrite: "auto",
+              clearProps: "clipPath",
+            }),
+        });
+
+        gsap.utils.toArray("[data-cover-text]", root.current).forEach((el) => {
+          gsap.fromTo(
+            el,
+            { yPercent: 12 },
+            {
+              yPercent: -12,
+              ease: "none",
+              scrollTrigger: { trigger: el.closest(".proj-card"), start: "top bottom", end: "bottom top", scrub: true },
+            },
+          );
         });
       });
       return () => mm.revert();
@@ -132,36 +169,33 @@ export default function Projects() {
     { scope: root, dependencies: [tab], revertOnUpdate: true },
   );
 
-  // Section heading reveal (once).
-  useGSAP(
-    () => {
-      gsap.from(".proj-head", {
-        opacity: 0,
-        y: 28,
-        duration: 0.8,
-        ease: "power3.out",
-        scrollTrigger: { trigger: ".proj-head", start: "top 88%", once: true },
-      });
-    },
-    { scope: root },
-  );
-
   return (
     <section ref={root} id="projects" className="mx-auto w-full max-w-6xl px-5 py-24 sm:px-8 sm:py-32">
-      <div className="proj-head flex flex-col justify-between gap-8 md:flex-row md:items-end">
+      <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
         <SectionHead index="02" label="/projects">
           Selected <Em>work</Em>, built end to end
         </SectionHead>
 
-        <div role="tablist" aria-label="Project type" className="flex w-fit shrink-0 gap-1 rounded-full border border-line bg-white/[0.03] p-1">
+        <div
+          ref={tabsRef}
+          role="tablist"
+          aria-label="Project type"
+          className="relative flex w-fit shrink-0 gap-1 rounded-full border border-line bg-white/[0.03] p-1"
+        >
+          <span
+            ref={indicator}
+            aria-hidden="true"
+            className="absolute left-0 top-1 h-[calc(100%-8px)] w-0 rounded-full bg-ink"
+          />
           {tabs.map((t) => (
             <button
               key={t.id}
+              data-tab={t.id}
               role="tab"
               aria-selected={tab === t.id}
               onClick={() => setTab(t.id)}
-              className={`flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors ${
-                tab === t.id ? "bg-ink text-bg" : "text-soft hover:text-ink"
+              className={`relative z-10 flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors duration-300 ${
+                tab === t.id ? "text-bg" : "text-soft hover:text-ink"
               }`}
             >
               {t.label}

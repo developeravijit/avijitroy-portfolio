@@ -49,7 +49,13 @@ content can be updated without editing source code (see the [Roadmap](#-roadmap)
 | 🧑‍💻 **API-themed hero** | A syntax-highlighted JSON "response" card, live Kolkata clock, stats and core stack tiles. |
 | 🛤️ **Request-path marquee** | Request → Validation → Auth → Routes → Service → Cache → Database → Response, looping forever. |
 | 🗂️ **Project showcase** | Backend / Frontend tabs, generated cover art per project, tech tags and Github / Live / Swagger links. |
-| 🎞️ **GSAP motion** | Word-by-word hero reveal, scroll-triggered batches, all disabled for `prefers-reduced-motion`. |
+| 🚀 **Boot-sequence loader** | A terminal-style preloader (counter, log lines) and a curtain lift that hands off to the hero entrance. |
+| 🧈 **Buttery smooth scroll** | Lenis inertial scrolling wired into GSAP ScrollTrigger, with glide-to-section navigation and a scroll progress bar. |
+| 🧲 **Micro-interactions** | Magnetic buttons, rolling hover text, 3D card tilt, a trailing cursor with "Explore" labels, and a sliding tab indicator. |
+| 🔤 **Masked text reveals** | Headings slide up word by word out of a mask; counters tick up; the education timeline draws itself on scroll. |
+| 🌊 **Velocity marquee** | Giant tech-name rows whose speed and direction follow how fast and which way you scroll. |
+| 🪄 **Parallax and depth** | Mouse-parallax glows, scroll-scrubbed project covers, and an oversized footer wordmark that rises into place. |
+| ♿ **Motion-safe** | Every animation respects `prefers-reduced-motion`; custom cursor and tilt only run on fine pointers. |
 | 📱 **Fully responsive** | Designed mobile-first and checked from 390 px phones to wide desktops. |
 | 📋 **One-click contact** | Mailto button, copy-email button and phone / GitHub / LinkedIn cards. |
 | ⚡ **Lightweight** | About 8 kB of gzipped CSS and about 100 kB of gzipped JS. No UI kit, no runtime CSS-in-JS. |
@@ -64,6 +70,7 @@ content can be updated without editing source code (see the [Roadmap](#-roadmap)
 | ![Tailwind](https://img.shields.io/badge/-Tailwind_CSS_v4-0f172a?logo=tailwindcss&logoColor=38BDF8) | Utility-first styling, design tokens in `@theme` |
 | ![Vite](https://img.shields.io/badge/-Vite-1e1b4b?logo=vite&logoColor=A78BFA) | Dev server and production build |
 | ![GSAP](https://img.shields.io/badge/-GSAP_+_ScrollTrigger-0b2a22?logo=greensock&logoColor=3DDBB0) | Animation and scroll effects |
+| ![Lenis](https://img.shields.io/badge/-Lenis-111827?logoColor=white) | Inertial smooth scrolling |
 
 **Planned backend (admin dashboard)**
 
@@ -107,13 +114,16 @@ avijitroy-portfolio/
 ├── public/images/           # logo and favicon
 ├── src/
 │   ├── components/
-│   │   ├── Navbar/  Hero/  RequestPath/  Stack/
+│   │   ├── Navbar/  Hero/  RequestPath/  Stack/  TechMarquee/
 │   │   ├── Projects/  Education/  Experience/
 │   │   ├── Contact/  Footer/
-│   │   └── ui/              # Card (spotlight), SectionHead, Icons
+│   │   └── ui/              # Loader, Cursor, ScrollProgress, Magnetic, Roll,
+│   │                        # SplitWords, Card (spotlight + tilt), SectionHead, Icons
 │   ├── data/portfolio.js    # all content lives here
 │   ├── hooks/useReveal.js   # scroll-reveal hook
 │   ├── lib/gsap.js          # GSAP plugin registration
+│   ├── lib/lenis.js         # smooth-scroll setup (synced with ScrollTrigger)
+│   ├── lib/intro.js         # loader -> page entrance hand-off
 │   ├── index.css            # Tailwind import + @theme design tokens
 │   ├── App.jsx
 │   └── main.jsx
@@ -165,6 +175,7 @@ npm run preview
 - [x] Public portfolio (hero, stack, projects, education, contact)
 - [x] Responsive, Framer-style redesign with Tailwind CSS
 - [x] GSAP scroll and entrance animations
+- [x] Framer-style motion layer: loader, smooth scroll, cursor, magnetic buttons, parallax
 - [ ] Experience section (component is ready, currently hidden)
 - [ ] Express + MongoDB REST API for projects and experience
 - [ ] JWT admin login and protected routes
@@ -175,7 +186,7 @@ npm run preview
 
 - Component-based React architecture and a data-driven UI
 - Utility-first CSS with Tailwind v4 design tokens
-- GSAP and ScrollTrigger integrated with React hooks
+- GSAP, ScrollTrigger and Lenis integrated with React hooks, with reduced-motion fallbacks
 - RESTful API design, CRUD, authentication and authorization (backend phase)
 - Client-server integration between React and Express
 

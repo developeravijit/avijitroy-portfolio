@@ -24,7 +24,7 @@ export default function Stack() {
 
       <div className="mt-14 grid gap-4 md:grid-cols-6">
         {skillGroups.map((group, i) => (
-          <Card key={group.title} className={`reveal flex flex-col p-7 sm:p-8 ${spans[i % spans.length]}`}>
+          <Card tilt key={group.title} className={`reveal flex flex-col p-7 sm:p-8 ${spans[i % spans.length]}`}>
             <div className="flex items-start justify-between">
               <span className="rounded-full border border-line bg-white/[0.03] px-3 py-1 font-mono text-xs text-accent">
                 {group.endpoint}

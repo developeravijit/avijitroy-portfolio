@@ -1,7 +1,10 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import App from './App.jsx'
+import { initLenis } from './lib/lenis'
 import './index.css'
+
+initLenis()
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
