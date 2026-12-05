@@ -186,10 +186,6 @@ export const frontendWork = [
         label: "Live",
         href: "https://indiglam.vercel.app/",
       },
-      {
-        label: "Swagger",
-        href: "https://poeme-perfumery.onrender.com/poeme-perfumery/swagger",
-      },
     ],
   },
   {
