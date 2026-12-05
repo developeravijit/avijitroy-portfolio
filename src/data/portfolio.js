@@ -82,9 +82,9 @@ export const skillGroups = [
 
 export const experience = [
   {
-    company: "Company Name · City",
-    period: "MM/YYYY to Present",
-    title: "Backend Developer",
+    company: "Ada Software",
+    period: "12/2026 to Present",
+    title: "Software Developer",
     points: [
       "Built and maintained Express services for [product area], serving [X] requests per day.",
       "Moved slow MySQL reports onto indexed queries and a Redis cache, cutting response time by [X]%.",
@@ -193,67 +193,63 @@ export const frontendWork = [
     ],
   },
   {
-    route: "Ticket Booking",
+    route: "macOS Portfolio",
     status: "101",
-    title: "Movie Ticket Booking API",
+    title: "macOS Style Portfolio",
     summary:
-      "Movie Ticket Booking API is a backend application designed to manage the complete movie ticket booking workflow through RESTful APIs.",
+      "This portfolio takes the familiar feel of a computer desktop and turns it into a way to explore a developer’s work. Open the app-style windows to browse projects, skills, articles, photos, a résumé, and contact links.",
     result:
-      "It is particularly useful for demonstrating experience with Node.js backend development, Express.js, MongoDB, authentication, API architecture, database relationships, and real-world booking logic.",
-    tags: ["Node.js", "Express", "MongoDB", "Swagger"],
+      "The project includes Vercel and GitHub Pages configuration. Vite uses the root path on Vercel and the /macos-portfolio/ base path for GitHub Pages. The npm run deploy command publishes the built dist/ folder to GitHub Pages.",
+    tags: ["React", "TailwindCSS", "Gsap"],
     links: [
       {
         label: "Github",
-        href: "https://github.com/developeravijit/movieTicketAPI",
+        href: "https://github.com/developeravijit/macos-portfolio",
       },
-      { label: "Swagger", href: "https://movieticketapi.onrender.com/" },
+      { label: "Live", href: "https://avijit-macos-portfolio.vercel.app/" },
     ],
   },
   {
-    route: "Job Portal System",
+    route: "FITIN",
     status: "200",
-    title: "Job Portal Management System",
+    title: "GYM & FITNESS Website",
     summary:
-      "The application provides separate dashboards for Candidates, Employers, and Administrators, allowing each user to perform role-specific operations securely.",
+      "A bold, responsive fitness website concept for exploring workouts, coaches, and membership plans.",
     result:
-      "This project demonstrates practical backend development concepts including authentication, authorization, REST API design, database relationships, file uploads, email services, security best practices, and dashboard development.",
-    tags: ["Node.js", "Express", "MongoDB", "swagger", "EJS", "Cloudinary"],
+      "The project loads its display fonts and several libraries from public CDNs, so an internet connection is needed for all fonts, icons, and interactions to load. 🚀 View it on your computer This is a static website. It has no package installation or build step.",
+    tags: ["HTML", "CSS", "JavaScript", "Bootstrap"],
     links: [
       {
         label: "Github",
-        href: "https://github.com/developeravijit/job_portal",
+        href: "https://github.com/developeravijit/gym-fitness",
       },
-      { label: "Live", href: "https://job-portal-a942.onrender.com/" },
-      {
-        label: "Swagger",
-        href: "https://job-portal-a942.onrender.com/swagger",
-      },
+      { label: "Live", href: "https://fitin-fitness.vercel.app/" },
     ],
   },
 ];
 
 export const education = [
   {
-    period: "YYYY to YYYY",
-    title: "B.Tech, Computer Science",
-    place: "University Name",
+    period: "2016 to 2019",
+    title: "BBA(H)",
+    place: "Techno India",
   },
   {
-    period: "YYYY",
-    title: "MongoDB Associate Developer",
-    place: "Add your certificate if you hold one",
+    period: "2025 to 2026",
+    title: "Backend Developer (Node.JS)",
+    place: "Webskitters Academy",
   },
 ];
 
 export const contact = {
-  email: "your.email@example.com",
-  phone: "+91 00000 00000",
+  email: "roysidharth1996@gmail.com",
+  phone: "+91 89108 06300",
   github: {
-    label: "github.com/your-handle",
-    href: "https://github.com/your-handle",
+    label: "github.com/developeravijit",
+    href: "https://github.com/developeravijit",
   },
   linkedin: {
-    label: "linkedin.com/in/your-handle",
-    href: "https://www.linkedin.com/in/your-handle",
+    label: "avijit-roy-22a21a164",
+    href: "https://www.linkedin.com/in/avijit-roy-22a21a164",
   },
 };
