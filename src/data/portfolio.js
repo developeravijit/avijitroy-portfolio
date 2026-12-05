@@ -27,7 +27,7 @@ export const navLinks = [
 
 export const requestPath = [
   "Request",
-  "Vlidation",
+  "Validation",
   "Authentication / Middleware",
   "Rate limit + JWT",
   "Express routes",

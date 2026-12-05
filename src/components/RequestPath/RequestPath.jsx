@@ -1,60 +1,43 @@
-import { useRef } from 'react'
-import { gsap, useGSAP } from '../../lib/gsap'
-import { requestPath } from '../../data/portfolio'
-import './RequestPath.css'
+import { requestPath } from "../../data/portfolio";
+import { ArrowRight } from "../ui/Icons";
+
+function Track({ hidden = false }) {
+  return (
+    <ul aria-hidden={hidden || undefined} className="flex shrink-0 items-center gap-4 pr-4">
+      {requestPath.map((step, i) => {
+        const core = step === "Express routes";
+        return (
+          <li key={step} className="flex items-center gap-4">
+            <span
+              className={`flex items-center gap-3 whitespace-nowrap rounded-full border px-5 py-2.5 text-sm ${
+                core
+                  ? "border-accent/50 bg-accent/10 text-accent shadow-[0_0_30px_-6px_rgb(61_219_176/0.5)]"
+                  : "border-line bg-white/[0.03] text-soft"
+              }`}
+            >
+              <span className="font-mono text-[11px] text-muted">{String(i + 1).padStart(2, "0")}</span>
+              {step}
+            </span>
+            <ArrowRight className="size-4 text-muted/60" />
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
 
 export default function RequestPath() {
-  const root = useRef(null)
-
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia(root.current)
-
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
-        const styles = getComputedStyle(document.documentElement)
-        const accent = styles.getPropertyValue('--accent').trim()
-        const line = styles.getPropertyValue('--line').trim()
-        const nodes = gsap.utils.toArray('.path__node', root.current)
-
-        // A request travels left to right through each stage, then the loop restarts.
-        const tl = gsap.timeline({ repeat: -1, repeatDelay: 1.2, delay: 1 })
-        nodes.forEach((node, i) => {
-          tl.to(node, { borderColor: accent, boxShadow: '0 0 0 3px rgba(61,219,176,0.18)', duration: 0.25 }, i * 0.55)
-          tl.to(node, { borderColor: line, boxShadow: '0 0 0 0 rgba(61,219,176,0)', duration: 0.5 }, i * 0.55 + 0.45)
-        })
-
-        gsap.from('.path__node, .path__arrow', {
-          opacity: 0,
-          y: 12,
-          duration: 0.5,
-          stagger: 0.07,
-          ease: 'power2.out',
-          scrollTrigger: { trigger: root.current, start: 'top 90%', once: true },
-        })
-      })
-
-      return () => mm.revert()
-    },
-    { scope: root },
-  )
-
   return (
-    <section ref={root} className="path" aria-label="Request path">
-      <div className="container path__inner">
-        <p className="path__label">Request path I build</p>
-        <ol className="path__flow">
-          {requestPath.map((step, i) => (
-            <li key={step} className="path__item">
-              <span className={`path__node${step === 'Express routes' ? ' path__node--core' : ''}`}>{step}</span>
-              {i < requestPath.length - 1 && (
-                <span className="path__arrow" aria-hidden="true">
-                  →
-                </span>
-              )}
-            </li>
-          ))}
-        </ol>
+    <section aria-label="Request path" className="relative border-y border-line bg-white/[0.015] py-10">
+      <p className="mx-auto mb-6 w-full max-w-6xl px-5 font-mono text-xs uppercase tracking-[0.18em] text-muted sm:px-8">
+        <span className="text-accent">●</span> Request path I build
+      </p>
+      <div className="group relative overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
+        <div className="flex w-max animate-marquee group-hover:[animation-play-state:paused] motion-reduce:animate-none">
+          <Track />
+          <Track hidden />
+        </div>
       </div>
     </section>
-  )
+  );
 }

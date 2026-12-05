@@ -1,249 +1,236 @@
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { gsap, useGSAP } from "../../lib/gsap";
-import { profile, skills } from "../../data/portfolio";
-import "./Hero.css";
+import { profile, skills, backendWork, frontendWork } from "../../data/portfolio";
+import Card from "../ui/Card";
+import { ArrowRight, ArrowUpRight, MapPin } from "../ui/Icons";
 
-const Key = ({ children }) => <span className="tok-Key">"{children}"</span>;
-const Str = ({ children }) => <span className="tok-str">"{children}"</span>;
-const Val = ({ children }) => <span className="tok-val">{children}</span>;
+/* ── JSON tokens for the "API response" card ── */
+const Key = ({ children }) => <span className="text-accent-2">"{children}"</span>;
+const Str = ({ children }) => <span className="text-amber">"{children}"</span>;
+const Val = ({ children }) => <span className="text-accent">{children}</span>;
+const Dim = ({ children }) => <span className="text-muted">{children}</span>;
 
 const lines = [
-  { indent: 0, content: "{" },
-  {
-    indent: 1,
-    content: (
-      <>
-        <Key>name</Key>: <Str>{profile.name}</Str>,
-      </>
-    ),
-  },
-  {
-    indent: 1,
-    content: (
-      <>
-        <Key>Contact Me</Key>: [
-      </>
-    ),
-  },
-  {
-    indent: 2,
-    content: (
-      <>
-        <Key>Phone</Key>: <Val>{profile.contact}</Val>
-      </>
-    ),
-  },
-  {
-    indent: 2,
-    content: (
-      <>
-        <Key>Email</Key>: <Val>{profile.email}</Val>
-      </>
-    ),
-  },
-  { indent: 1, content: <>]</> },
-  {
-    indent: 1,
-    content: (
-      <>
-        <Key>role</Key>: <Str>{profile.role}</Str>,
-      </>
-    ),
-  },
-  {
-    indent: 1,
-    content: (
-      <>
-        <Key>skills</Key>:
-      </>
-    ),
-  },
-  {
-    indent: 2,
-    content: (
-      <>
-        <Key>Frontend</Key>: <Val>{skills.frontend}</Val>,
-      </>
-    ),
-  },
-  {
-    indent: 2,
-    content: (
-      <>
-        <Key>Backend</Key>: <Val>{skills.backend}</Val>,
-      </>
-    ),
-  },
-  {
-    indent: 2,
-    content: (
-      <>
-        <Key>Database</Key>: <Val>{skills.database}</Val>,
-      </>
-    ),
-  },
-  {
-    indent: 2,
-    content: (
-      <>
-        <Key>Authentication & Security</Key>: <Val>{skills.authentication}</Val>
-        ,
-      </>
-    ),
-  },
-  {
-    indent: 2,
-    content: (
-      <>
-        <Key>Tools</Key>: <Val>{skills.tools}</Val>,
-      </>
-    ),
-  },
-  {
-    indent: 1,
-    content: (
-      <>
-        <Key>focus</Key>: [
-      </>
-    ),
-  },
-  { indent: 2, content: <Str>REST API design</Str> },
-  { indent: 2, content: <Str>Auth and RBAC</Str> },
+  { indent: 0, content: <Dim>{"{"}</Dim> },
+  { indent: 1, content: <><Key>name</Key><Dim>: </Dim><Str>{profile.name}</Str><Dim>,</Dim></> },
+  { indent: 1, content: <><Key>role</Key><Dim>: </Dim><Str>{profile.role}</Str><Dim>,</Dim></> },
+  { indent: 1, content: <><Key>contact</Key><Dim>: {"{"}</Dim></> },
+  { indent: 2, content: <><Key>phone</Key><Dim>: </Dim><Val>{profile.contact}</Val><Dim>,</Dim></> },
+  { indent: 2, content: <><Key>email</Key><Dim>: </Dim><Str>{profile.email}</Str></> },
+  { indent: 1, content: <Dim>{"},"}</Dim> },
+  { indent: 1, content: <><Key>skills</Key><Dim>: {"{"}</Dim></> },
+  { indent: 2, content: <><Key>frontend</Key><Dim>: </Dim><Str>{skills.frontend}</Str><Dim>,</Dim></> },
+  { indent: 2, content: <><Key>backend</Key><Dim>: </Dim><Str>{skills.backend}</Str><Dim>,</Dim></> },
+  { indent: 2, content: <><Key>database</Key><Dim>: </Dim><Str>{skills.database}</Str><Dim>,</Dim></> },
+  { indent: 2, content: <><Key>auth</Key><Dim>: </Dim><Str>{skills.authentication}</Str><Dim>,</Dim></> },
+  { indent: 2, content: <><Key>tools</Key><Dim>: </Dim><Str>{skills.tools}</Str></> },
+  { indent: 1, content: <Dim>{"},"}</Dim> },
+  { indent: 1, content: <><Key>focus</Key><Dim>: [</Dim></> },
+  { indent: 2, content: <><Str>REST API design</Str><Dim>,</Dim></> },
+  { indent: 2, content: <><Str>Auth and RBAC</Str><Dim>,</Dim></> },
   { indent: 2, content: <Str>Query performance</Str> },
-  { indent: 1, content: "]," },
-  {
-    indent: 1,
-    content: (
-      <>
-        <Key>years_experience</Key>: <Val>"{profile.yearsExperience}"</Val>,
-      </>
-    ),
-  },
-  {
-    indent: 1,
-    content: (
-      <>
-        <Key>open_to_work</Key>: <Val>{String(profile.openToWork)}</Val>,
-      </>
-    ),
-  },
-  {
-    indent: 1,
-    content: (
-      <>
-        <Key>location</Key>: <Str>{profile.location}</Str>
-      </>
-    ),
-  },
-
-  { indent: 0, content: "}" },
+  { indent: 1, content: <Dim>],</Dim> },
+  { indent: 1, content: <><Key>years_experience</Key><Dim>: </Dim><Val>{profile.yearsExperience}</Val><Dim>,</Dim></> },
+  { indent: 1, content: <><Key>open_to_work</Key><Dim>: </Dim><Val>{String(profile.openToWork)}</Val><Dim>,</Dim></> },
+  { indent: 1, content: <><Key>location</Key><Dim>: </Dim><Str>{profile.location}</Str></> },
+  { indent: 0, content: <Dim>{"}"}</Dim> },
 ];
 
-const titleWords =
-  `${profile.name} builds APIs that stay fast and stay up.`.split(/\s+/);
+/* Headline: [word, emphasised?] */
+const titleWords = [
+  ...`${profile.name} builds APIs that stay`.split(" ").map((w) => [w, false]),
+  ["fast", true],
+  ["and", false],
+  ["stay", false],
+  ["up.", true],
+];
+
+function useKolkataClock() {
+  const fmt = () =>
+    new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Kolkata",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: false,
+    }).format(new Date());
+  const [time, setTime] = useState(fmt);
+  useEffect(() => {
+    const id = setInterval(() => setTime(fmt()), 1000);
+    return () => clearInterval(id);
+  }, []);
+  return time;
+}
 
 export default function Hero() {
   const root = useRef(null);
+  const time = useKolkataClock();
+  const projectCount = backendWork.length + frontendWork.length;
 
   useGSAP(
     () => {
       const mm = gsap.matchMedia(root.current);
-
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-
-        tl.from(".hero__eyebrow", { y: 20, opacity: 0, duration: 0.6 })
-          .from(
-            ".hero__word",
-            { yPercent: 110, duration: 0.85, stagger: 0.06 },
-            "-=0.3",
-          )
-          .from(".hero__lead", { y: 20, opacity: 0, duration: 0.7 }, "-=0.5")
-          .from(
-            ".hero__actions .btn",
-            { y: 16, opacity: 0, duration: 0.6, stagger: 0.1 },
-            "-=0.4",
-          )
-          .from(".code-card", { y: 36, opacity: 0, duration: 0.9 }, 0.4)
-          .from(
-            ".code-card__line",
-            { opacity: 0, x: -10, duration: 0.3, stagger: 0.06 },
-            "-=0.3",
-          );
-
-        // Slow ambient drift on the glow behind the code card.
-        gsap.to(".hero__glow", {
-          x: -30,
-          y: 24,
-          scale: 1.1,
-          duration: 7,
-          repeat: -1,
-          yoyo: true,
-          ease: "sine.inOut",
-        });
-
-        // Blinking terminal cursor.
-        gsap.to(".code-card__caret", {
-          opacity: 0,
-          duration: 0.01,
-          repeat: -1,
-          repeatDelay: 0.55,
-        });
+        tl.from("[data-anim=badge]", { y: 16, opacity: 0, duration: 0.6 })
+          .from("[data-anim=word]", { yPercent: 115, duration: 0.9, stagger: 0.06 }, "-=0.3")
+          .from("[data-anim=lead]", { y: 20, opacity: 0, duration: 0.7 }, "-=0.55")
+          .from("[data-anim=cta]", { y: 16, opacity: 0, duration: 0.6, stagger: 0.1 }, "-=0.45")
+          .from("[data-anim=tile]", { y: 40, opacity: 0, duration: 0.9, stagger: 0.09 }, "-=0.5")
+          .from("[data-anim=line]", { opacity: 0, x: -10, duration: 0.3, stagger: 0.05 }, "-=0.7");
       });
-
       return () => mm.revert();
     },
     { scope: root },
   );
 
   return (
-    <section ref={root} id="top" className="hero container">
-      <div className="hero__glow" aria-hidden="true" />
-
-      <div className="hero__copy">
-        <p className="hero__eyebrow eyebrow">{profile.role} · Node.js</p>
-        <h1 className="hero__title">
-          {titleWords.map((word, i) => (
-            <span Key={i} className="hero__mask">
-              <span className="hero__word">{word}</span>{" "}
-            </span>
-          ))}
-        </h1>
-        <p className="hero__lead">{profile.lead}</p>
-        <div className="hero__actions">
-          <a href="#projects" class="btn-3d">
-            Projects
-          </a>
-          <a href="#contact" class="btn-3d">
-            Get in Touch
-          </a>
-        </div>
+    <section ref={root} id="top" className="relative isolate overflow-hidden pb-10 pt-36 sm:pt-44">
+      {/* ambient background */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+        <div className="absolute inset-0 bg-[linear-gradient(rgb(255_255_255/0.04)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255/0.04)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_70%_60%_at_50%_0%,#000_20%,transparent_75%)]" />
+        <div className="absolute -top-40 left-[8%] size-[520px] animate-drift rounded-full bg-accent/20 blur-[130px]" />
+        <div className="absolute -top-24 right-[4%] size-[460px] animate-drift rounded-full bg-accent-2/20 blur-[130px] [animation-delay:-6s]" />
       </div>
 
-      <div className="code-card">
-        <div className="code-card__bar">
-          <span>
-            <span className="code-card__method">GET</span> /v1/developers/me
-          </span>
-          <span className="code-card__status">200 OK</span>
-        </div>
-        <pre
-          className="code-card__body"
-          aria-label="API response describing Avijit Roy"
-        >
-          {lines.map((line, i) => (
-            <span
-              Key={i}
-              className="code-card__line"
-              style={{ paddingLeft: `${line.indent * 2}ch` }}
-            >
-              {line.content}
-              {i === lines.length - 1 && (
-                <span className="code-card__caret" aria-hidden="true" />
-              )}
+      <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
+        <div className="flex flex-col items-start gap-8">
+          <div
+            data-anim="badge"
+            className="inline-flex items-center gap-2.5 rounded-full border border-line bg-white/[0.03] py-1.5 pl-2 pr-4 font-mono text-xs text-soft backdrop-blur"
+          >
+            <span className="rounded-full bg-accent/15 px-2.5 py-0.5 text-accent">
+              {profile.openToWork ? "Open to work" : "Busy"}
             </span>
-          ))}
-        </pre>
+            {profile.role} · Node.js
+          </div>
+
+          <h1 className="max-w-5xl font-display text-[clamp(2.8rem,8.4vw,6.6rem)] font-bold leading-[0.98] tracking-[-0.035em] text-ink text-balance">
+            {titleWords.map(([word, em], i) => (
+              <span key={i} className="mr-[0.22em] inline-block overflow-hidden pb-[0.14em] align-top">
+                <span
+                  data-anim="word"
+                  className={
+                    em
+                      ? "inline-block bg-gradient-to-r from-accent to-accent-2 bg-clip-text pr-[0.08em] font-serif font-normal italic tracking-tight text-transparent"
+                      : "inline-block"
+                  }
+                >
+                  {word}
+                </span>
+              </span>
+            ))}
+          </h1>
+
+          <p data-anim="lead" className="max-w-2xl text-lg leading-relaxed text-soft sm:text-xl">
+            {profile.lead}
+          </p>
+
+          <div className="flex flex-wrap items-center gap-3">
+            <a
+              data-anim="cta"
+              href="#projects"
+              className="group inline-flex items-center gap-3 rounded-full bg-ink py-2 pl-6 pr-2 text-[15px] font-semibold text-bg transition-transform hover:scale-[1.03] active:scale-95"
+            >
+              View projects
+              <span className="grid size-9 place-items-center rounded-full bg-bg text-ink transition-transform duration-300 group-hover:rotate-45">
+                <ArrowRight className="size-4" />
+              </span>
+            </a>
+            <a
+              data-anim="cta"
+              href="#contact"
+              className="inline-flex items-center gap-2 rounded-full border border-line-strong px-6 py-3.5 text-[15px] font-semibold text-ink transition-colors hover:bg-white/[0.06]"
+            >
+              Get in touch
+              <ArrowUpRight className="size-4 text-muted" />
+            </a>
+          </div>
+        </div>
+
+        {/* ── Bento ── */}
+        <div className="mt-16 grid gap-4 lg:grid-cols-12">
+          <Card data-anim="tile" className="lg:col-span-7">
+            <div className="flex items-center justify-between border-b border-line px-5 py-3.5 font-mono text-xs">
+              <div className="flex items-center gap-4">
+                <span className="hidden gap-1.5 sm:flex" aria-hidden="true">
+                  <i className="size-3 rounded-full bg-[#ff5f57]" />
+                  <i className="size-3 rounded-full bg-[#febc2e]" />
+                  <i className="size-3 rounded-full bg-[#28c840]" />
+                </span>
+                <span className="text-soft">
+                  <span className="mr-2 rounded bg-accent-2/15 px-1.5 py-0.5 font-medium text-accent-2">GET</span>
+                  /v1/developers/me
+                </span>
+              </div>
+              <span className="flex items-center gap-2 text-accent">
+                <span className="size-1.5 rounded-full bg-accent" />
+                200 OK
+              </span>
+            </div>
+            <pre
+              aria-label={`API response describing ${profile.name}`}
+              className="overflow-x-auto px-3 py-5 font-mono text-[12.5px] leading-[1.85] sm:text-[13.5px]"
+            >
+              {lines.map((line, i) => (
+                <span key={i} data-anim="line" className="flex">
+                  <span className="w-8 shrink-0 select-none pr-4 text-right text-white/20">{i + 1}</span>
+                  <span style={{ paddingLeft: `${line.indent * 2}ch` }} className="whitespace-pre">
+                    {line.content}
+                    {i === lines.length - 1 && (
+                      <span aria-hidden="true" className="ml-1 inline-block h-[1.1em] w-[7px] translate-y-[3px] animate-caret bg-accent" />
+                    )}
+                  </span>
+                </span>
+              ))}
+            </pre>
+          </Card>
+
+          <div className="grid grid-cols-2 gap-4 lg:col-span-5">
+            <Card data-anim="tile" className="flex flex-col justify-between p-6">
+              <p className="font-mono text-xs uppercase tracking-widest text-muted">Experience</p>
+              <p className="mt-8 font-display text-6xl font-bold leading-none tracking-tighter text-ink">
+                {profile.yearsExperience}
+                <span className="text-accent">+</span>
+              </p>
+              <p className="mt-2 text-sm text-soft">year shipping REST services</p>
+            </Card>
+
+            <Card data-anim="tile" className="flex flex-col justify-between p-6">
+              <p className="font-mono text-xs uppercase tracking-widest text-muted">Projects</p>
+              <p className="mt-8 font-display text-6xl font-bold leading-none tracking-tighter text-ink">
+                {String(projectCount).padStart(2, "0")}
+              </p>
+              <p className="mt-2 text-sm text-soft">built and deployed</p>
+            </Card>
+
+            <Card data-anim="tile" className="col-span-2 flex flex-col justify-between gap-6 p-6">
+              <div className="flex items-center justify-between font-mono text-xs uppercase tracking-widest text-muted">
+                <span className="flex items-center gap-2">
+                  <MapPin className="size-4" /> {profile.location}
+                </span>
+                <span>IST · UTC+5:30</span>
+              </div>
+              <p className="font-display text-5xl font-bold tabular-nums tracking-tight text-ink sm:text-6xl">
+                {time}
+              </p>
+            </Card>
+
+            <Card data-anim="tile" className="col-span-2 p-6">
+              <p className="font-mono text-xs uppercase tracking-widest text-muted">Core stack</p>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {["Node.js", "Express", "MongoDB", "MySQL", "JWT", "Swagger", "Socket.IO"].map((t) => (
+                  <li
+                    key={t}
+                    className="rounded-full border border-line bg-white/[0.03] px-3.5 py-1.5 font-mono text-xs text-soft"
+                  >
+                    {t}
+                  </li>
+                ))}
+              </ul>
+            </Card>
+          </div>
+        </div>
       </div>
     </section>
   );
